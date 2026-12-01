@@ -89,7 +89,7 @@ I designed, built and run it on my own. I do the product, design, frontend, back
 
 <br><br>
 
-| | |
+| Feature | What you get |
 |---|---|
 | **Card search** | 21,000+ cards with full-text search, filters by type, set and format, and card text in 13 languages |
 | **Deck builder** | Standard and Expanded legality checked live, including reprints, plus community formats with their own banlists |
@@ -113,7 +113,7 @@ I designed, built and run it on my own. I do the product, design, frontend, back
 A monorepo with a **Next.js** frontend and an **ASP.NET Core** API that follows Clean Architecture. Everything is self-hosted on a single VPS with Docker Compose.
 
 ```mermaid
-flowchart LR
+flowchart TB
     U(["👤 Player"]) --> CF["Cloudflare<br/>CDN · WAF"]
     CF --> CA
 
