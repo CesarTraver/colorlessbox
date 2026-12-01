@@ -113,6 +113,7 @@ I designed, built and run it on my own. I do the product, design, frontend, back
 A monorepo with a **Next.js** frontend and an **ASP.NET Core** API that follows Clean Architecture. Everything is self-hosted on a single VPS with Docker Compose.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'IBM Plex Mono, ui-monospace, monospace','primaryColor':'#f7f7f8','primaryTextColor':'#111214','primaryBorderColor':'#111214','lineColor':'#1dbe75','clusterBkg':'#e9eaec','clusterBorder':'#111214','edgeLabelBackground':'#f7f7f8','tertiaryColor':'#e9eaec'}}}%%
 flowchart TB
     U(["👤 Player"]) --> CF["Cloudflare<br/>CDN · WAF"]
     CF --> CA
@@ -124,6 +125,8 @@ flowchart TB
         WEB -- "server-side fetch" --> API
         API --> DB[("PostgreSQL 17")]
     end
+    classDef brand fill:#1dbe75,stroke:#111214,color:#0a0a0a,stroke-width:2px
+    class WEB,API brand
 
     API -- "card sync" --> TCG["TCGdex"]
     API -- "prices" --> MKT["Cardmarket · TCGplayer"]
@@ -132,10 +135,13 @@ flowchart TB
 ```
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'IBM Plex Mono, ui-monospace, monospace','primaryColor':'#f7f7f8','primaryTextColor':'#111214','primaryBorderColor':'#111214','lineColor':'#1dbe75','clusterBkg':'#e9eaec','clusterBorder':'#111214','edgeLabelBackground':'#f7f7f8','tertiaryColor':'#e9eaec'}}}%%
 flowchart LR
     API["Api<br/>endpoints · auth · middleware"] --> APP["Application<br/>commands · queries · handlers"]
     INF["Infrastructure<br/>EF Core · PDF/image · email · HTTP clients"] --> APP
     APP --> DOM["Domain<br/>entities · rules"]
+    classDef brand fill:#1dbe75,stroke:#111214,color:#0a0a0a,stroke-width:2px
+    class DOM brand
 ```
 
 | Layer | Technology |
